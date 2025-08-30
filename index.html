@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JEE Prep Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #252547);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-top: 20px;
+      color: #00ffcc;
+      text-shadow: 0px 0px 10px #00ffcc;
+    }
+    .card {
+      background: #2e2e44;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 15px 0;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: scale(1.02); }
+    .chapter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .chapter input { transform: scale(1.3); }
+    .btn {
+      background: #00ffcc;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { background: #00cc99; }
+  </style>
+</head>
+<body>
+  <h1>🚀 JEE Prep Tracker</h1>
+  <div class="card">
+    <h2>📅 Daily Targets</h2>
+    <textarea id="daily" rows="3" style="width:100%;border-radius:10px;padding:10px;"></textarea>
+    <button class="btn" onclick="saveDaily()">Save</button>
+  </div>
+
+  <div class="card">
+    <h2>📊 Weekly Report</h2>
+    <p id="report">No data yet</p>
+    <button class="btn" onclick="generateReport()">Generate</button>
+  </div>
+
+  <div class="card">
+    <h2>📚 Chapter Tracker</h2>
+    <div id="chapters"></div>
+  </div>
+
+  <script>
+    const chapters = [
+      { name: "Physics - Kinematics", weight: 12 },
+      { name: "Maths - Calculus", weight: 15 },
+      { name: "Chemistry - Organic Basics", weight: 10 }
+    ];
+
+    function renderChapters() {
+      const div = document.getElementById('chapters');
+      div.innerHTML = '';
+      chapters.forEach((c,i)=>{
+        div.innerHTML += `
+          <div class='chapter'>
+            <span>${c.name} (${c.weight} Qs)</span>
+            <input type="checkbox" id="ch${i}"/>
+          </div>
+        `;
+      });
+    }
+
+    function saveDaily() {
+      localStorage.setItem('daily', document.getElementById('daily').value);
+      alert('✅ Daily target saved!');
+    }
+
+    function generateReport() {
+      let done = 0;
+      chapters.forEach((c,i)=>{
+        if(document.getElementById('ch'+i).checked) done++;
+      });
+      document.getElementById('report').innerText =
+        `Chapters completed: ${done}/${chapters.length}`;
+    }
+
+    renderChapters();
+  </script>
+</body>
+</html>
